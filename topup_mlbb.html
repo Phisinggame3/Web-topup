@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up Diamond Mobile Legends | BosGame</title>
+    <style>
+        :root {
+            --color-dark: #121212; --color-card-bg: #1e1e1e;
+            --color-accent: #00BFFF; --color-text-light: #f5f5f5;
+            --color-text-secondary: #aaaaaa; --border-radius: 8px;
+        }
+        body { font-family: 'Arial', sans-serif; background-color: var(--color-dark); color: var(--color-text-light); margin: 0; padding: 0; line-height: 1.6; }
+        a { color: var(--color-accent); text-decoration: none; }
+        h1, h2, h3 { color: var(--color-text-light); }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background-color: rgba(0, 0, 0, 0.5); border-bottom: 1px solid var(--color-card-bg); }
+        header .logo img { height: 40px; }
+        .topup-container { max-width: 900px; margin: 40px auto; padding: 25px; background-color: var(--color-card-bg); border-radius: var(--border-radius); }
+        .topup-container h3 { border-left: 4px solid var(--color-accent); padding-left: 10px; margin-top: 30px; color: var(--color-accent); }
+        .input-group { display: flex; gap: 20px; margin-bottom: 15px; }
+        .input-group input { width: 100%; padding: 12px; background-color: var(--color-dark); border: 1px solid var(--color-text-secondary); border-radius: var(--border-radius); color: var(--color-text-light); }
+        .btn { padding: 10px 20px; border: none; border-radius: var(--border-radius); cursor: pointer; font-weight: bold; transition: background-color 0.3s; }
+        .btn-accent { background-color: var(--color-accent); color: var(--color-dark); }
+        .btn-big { padding: 15px 30px; font-size: 1.1em; width: 100%; margin-top: 20px; }
+        .denomination-grid, .payment-method-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+        .denomination-card, .payment-card { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--color-dark); padding: 10px; border-radius: var(--border-radius); border: 2px solid var(--color-dark); cursor: pointer; transition: all 0.2s; text-align: center; }
+        .denomination-card:hover, .payment-card:hover { border-color: var(--color-text-secondary); }
+        .denomination-card input[type="radio"], .payment-card input[type="radio"] { display: none; }
+        .denomination-card input[type="radio"]:checked + .item-name { color: var(--color-accent); }
+        .denomination-card input[type="radio"]:checked ~ .item-price, .payment-card input[type="radio"]:checked ~ span { border-color: var(--color-accent); box-shadow: 0 0 10px rgba(0, 191, 255, 0.4); }
+        .payment-card img { width: 40px; height: 40px; margin-bottom: 5px; }
+        .summary-box { background-color: var(--color-dark); padding: 20px; border-radius: var(--border-radius); margin-top: 20px; }
+        .total-price span { color: var(--color-accent); font-size: 1.5em; font-weight: bold; }
+        footer { text-align: center; padding: 20px 5%; background-color: var(--color-dark); border-top: 1px solid var(--color-card-bg); color: var(--color-text-secondary); }
+    </style>
+    </head>
+<body class="dark-theme">
+
+    <header>
+        <div class="logo"> <img src="https://via.placeholder.com/150x40/121212/00BFFF?text=BosGame+Logo" alt="BosGame Logo"> </div>
+        <nav> <ul> <li><a href="index.html">Home</a></li> <li><a href="#">Cara Top Up</a></li> </ul> </nav>
+        <button class="btn btn-primary">LOGIN / DAFTAR</button>
+    </header>
+
+    <main class="topup-container">
+        <h1>Top Up Diamond Mobile Legends Murah dan Cepat</h1>
+        <form id="topupForm">
+            
+            <section class="step-1">
+                <h3>1. Masukkan ID Pengguna</h3>
+                <div class="input-group">
+                    <input type="text" id="user_id" placeholder="Masukkan User ID MLBB" required>
+                    <input type="text" id="server_id" placeholder="Server ID (Contoh: 1234)" required>
+                </div>
+            </section>
+
+            <section class="step-2">
+                <h3>2. Pilih Nominal Diamond</h3>
+                <div class="denomination-grid">
+                    <label class="denomination-card"> <input type="radio" name="denomination" value="12DM" data-price="3500" required> <span class="item-name">12 Diamond</span> <span class="item-price">Rp 3.500</span> </label>
+                    <label class="denomination-card"> <input type="radio" name="denomination" value="85DM" data-price="25000"> <span class="item-name">85 Diamond</span> <span class="item-price">Rp 25.000</span> </label>
+                    <label class="denomination-card"> <input type="radio" name="denomination" value="296DM" data-price="85000"> <span class="item-name">296 Diamond</span> <span class="item-price">Rp 85.000</span> </label>
+                    <label class="denomination-card" style="border-color: var(--color-accent);"> <input type="radio" name="denomination" value="2268DM" data-price="499000"> <span class="item-name">2268 Diamond 🔥</span> <span class="item-price">Rp 499.000</span> </label>
+                    <label class="denomination-card"> <input type="radio" name="denomination" value="4830DM" data-price="999000"> <span class="item-name">4830 Diamond</span> <span class="item-price">Rp 999.000</span> </label>
+                    <label class="denomination-card"> <input type="radio" name="denomination" value="WEEKLYPASS" data-price="28000"> <span class="item-name">Weekly Pass</span> <span class="item-price">Rp 28.000</span> </label>
+                </div>
+            </section>
+
+            <section class="step-3">
+                <h3>3. Pilih Metode Pembayaran</h3>
+                <div class="payment-method-list">
+                    <label class="payment-card"> <input type="radio" name="payment_method" value="gopay" data-fee="1000" required> <img src="https://via.placeholder.com/40x40?text=G" alt="GoPay"> <span>GoPay (+Rp 1K)</span> </label>
+                    <label class="payment-card"> <input type="radio" name="payment_method" value="dana" data-fee="1000"> <img src="https://via.placeholder.com/40x40?text=D" alt="Dana"> <span>Dana (+Rp 1K)</span> </label>
+                    <label class="payment-card"> <input type="radio" name="payment_method" value="indomaret" data-fee="3500"> <img src="https://via.placeholder.com/40x40?text=I" alt="Indomaret"> <span>Indomaret (+Rp 3.5K)</span> </label>
+                    <label class="payment-card"> <input type="radio" name="payment_method" value="qris" data-fee="0"> <img src="https://via.placeholder.com/40x40?text=QR" alt="QRIS"> <span>QRIS (FREE)</span> </label>
+                </div>
+            </section>
+
+            <section class="step-4">
+                <h3>4. Masukkan Kontak & Konfirmasi</h3>
+                <input type="email" id="contact_email" placeholder="Email Anda (Opsional, untuk notifikasi)" style="width: calc(100% - 24px); padding: 12px; background-color: var(--color-dark); border: 1px solid var(--color-text-secondary); border-radius: var(--border-radius); color: var(--color-text-light); margin-bottom: 15px;">
+                <div class="summary-box">
+                    <p>Harga Item: <span id="item-price-display">Rp 0</span></p>
+                    <p>Biaya Layanan: <span id="fee-display">Rp 0</span></p>
+                    <h4 class="total-price">TOTAL BAYAR: <span id="total-price-display">Rp 0</span></h4>
+                </div>
+                <button type="submit" class="btn btn-big btn-accent">LANJUT KE PEMBAYARAN</button>
+            </section>
+
+        </form>
+    </main>
+
+    <footer><p>&copy; 2025 BosGame. All Rights Reserved.</p></footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('topupForm');
+            const itemPriceDisplay = document.getElementById('item-price-display');
+            const feeDisplay = document.getElementById('fee-display');
+            const totalPriceDisplay = document.getElementById('total-price-display');
+            let selectedItemPrice = 0;
+            let selectedFee = 0;
+
+            const formatRupiah = (number) => {
+                return 'Rp ' + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            };
+
+            const updateSummary = () => {
+                const total = selectedItemPrice + selectedFee;
+                itemPriceDisplay.textContent = formatRupiah(selectedItemPrice);
+                feeDisplay.textContent = formatRupiah(selectedFee);
+                totalPriceDisplay.textContent = formatRupiah(total);
+            };
+
+            document.querySelectorAll('input[name="denomination"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    selectedItemPrice = parseInt(this.getAttribute('data-price'));
+                    updateSummary();
+                });
+            });
+
+            document.querySelectorAll('input[name="payment_method"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    selectedFee = parseInt(this.getAttribute('data-fee') || 0);
+                    updateSummary();
+                });
+            });
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const totalAmount = selectedItemPrice + selectedFee;
+                const selectedDenomination = document.querySelector('input[name="denomination"]:checked');
+                const selectedPayment = document.querySelector('input[name="payment_method"]:checked');
+                const userId = document.getElementById('user_id').value;
+                const serverId = document.getElementById('server_id').value;
+                
+                if (totalAmount > 0 && selectedDenomination && selectedPayment && userId && serverId) {
+                    
+                    const transactionData = {
+                        userId: `${userId} (${serverId})`,
+                        item: selectedDenomination.value,
+                        price: selectedItemPrice,
+                        fee: selectedFee,
+                        total: totalAmount,
+                        method: selectedPayment.value
+                    };
+                    
+                    // Simpan data transaksi ke Local Storage
+                    localStorage.setItem('currentTransaction', JSON.stringify(transactionData));
+                    
+                    // Redirect ke halaman pembayaran
+                    window.location.href = 'pembayaran.html';
+                    
+                } else {
+                    alert('Mohon lengkapi semua data (ID Pengguna, Nominal, dan Metode Pembayaran).');
+                }
+            });
+            
+            updateSummary();
+        });
+    </script>
+    </body>
+</html>
